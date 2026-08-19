@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EventFlow — Seamless Events</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#">Event<span>Flow</span></a>
+  <nav>
+    <a href="#events">Events</a>
+    <a href="#create">Create</a>
+    <a href="#checkin">Check-in</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div>
+    <p class="eyebrow">SMART EVENT MANAGEMENT</p>
+    <h1>Register. Arrive.<br><span>Flow right in.</span></h1>
+    <p class="hero-text">A simple platform for hosts to manage events and attendees to register, receive tickets and check in without the stress.</p>
+    <div class="actions">
+      <a class="btn primary" href="#events">Explore Events</a>
+      <a class="btn ghost" href="#create">Create an Event</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="mini-ticket">
+      <div class="ticket-top"><span>EVENTFLOW</span><strong>✓</strong></div>
+      <h3>Your Digital Ticket</h3>
+      <p>Fast registration. Fast entry.</p>
+      <div class="fake-qr">▦</div>
+      <small>Show your ticket at check-in</small>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div><strong id="stat-events">0</strong><span>Events</span></div>
+  <div><strong id="stat-reg">0</strong><span>Registrations</span></div>
+  <div><strong id="stat-check">0</strong><span>Checked in</span></div>
+</section>
+
+<section id="events" class="section">
+  <div class="section-head">
+    <div><p class="eyebrow">DISCOVER</p><h2>Upcoming events</h2></div>
+    <button class="btn ghost" onclick="loadEvents()">Refresh</button>
+  </div>
+  <div id="events-grid" class="grid"></div>
+</section>
+
+<section id="create" class="section split">
+  <div><p class="eyebrow">FOR HOSTS</p><h2>Create an event</h2><p>Publish an event in seconds and start collecting registrations.</p></div>
+  <form id="create-form" class="panel">
+    <input name="name" placeholder="Event name" required>
+    <textarea name="description" placeholder="Short description"></textarea>
+    <input name="date" type="datetime-local" required>
+    <input name="venue" placeholder="Venue" required>
+    <input name="capacity" type="number" min="1" value="100" placeholder="Capacity">
+    <button class="btn primary" type="submit">Publish Event</button>
+    <p id="create-message" class="message"></p>
+  </form>
+</section>
+
+<section id="checkin" class="section">
+  <div class="section-head">
+    <div>
+      <p class="eyebrow">HOST CHECK-IN</p>
+      <h2>Scan. Verify. Welcome.</h2>
+      <p>Use the camera on a phone or laptop to scan an attendee's EventFlow QR ticket.</p>
+    </div>
+  </div>
+  <div class="scanner-layout">
+    <div class="panel scanner-panel">
+      <div id="reader"></div>
+      <div class="scanner-actions">
+        <button class="btn primary" id="start-scanner" type="button">Start camera scanner</button>
+        <button class="btn ghost" id="stop-scanner" type="button">Stop camera</button>
+      </div>
+      <p class="scanner-note">Camera access requires permission. On a deployed site, use HTTPS.</p>
+    </div>
+    <form id="checkin-form" class="panel">
+      <p class="eyebrow">MANUAL FALLBACK</p>
+      <h3>Enter ticket ID</h3>
+      <input name="ticket_id" placeholder="EVT-XXXXXXXXXX" required>
+      <button class="btn primary" type="submit">Check in attendee</button>
+      <p id="checkin-message" class="message"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<div id="modal" class="modal hidden">
+  <div class="modal-card">
+    <button class="close" onclick="closeModal()">×</button>
+    <p class="eyebrow">REGISTRATION</p>
+    <h2 id="modal-title">Register</h2>
+    <form id="register-form">
+      <input type="hidden" name="event_id">
+      <input name="name" placeholder="Your full name" required>
+      <input name="email" type="email" placeholder="Email address" required>
+      <button class="btn primary" type="submit">Get my ticket</button>
+      <p id="register-message" class="message"></p>
+      <div id="ticket-result" class="ticket-result hidden">
+        <div id="ticket-qr"></div>
+        <strong id="ticket-id-display"></strong>
+        <span>Show this QR code at check-in.</span>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
